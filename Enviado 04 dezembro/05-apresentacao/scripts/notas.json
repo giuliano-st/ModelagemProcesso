@@ -1,0 +1,173 @@
+[
+  {
+    "cues": [
+      "Este trabalho acompanha um pedido de lancheria da plataforma à entrega. Queremos entender o que acontece com o atendimento quando o volume cresce, mantendo ou ajustando a equipe.",
+      "O estudo tem caráter acadêmico. Os nomes e a data devem ser preenchidos assim que o grupo confirmar."
+    ],
+    "sources": [
+      "Enunciado da avaliação, p. 1. relatório, p. 1."
+    ]
+  },
+  {
+    "cues": [
+      "A plataforma recebe o pedido e verifica a autorização. A lancheria decide se vai aceitá-lo, depois o pedido segue para produção e entrega. O aumento das chegadas pode sobrecarregar etapas que dependem de pessoas e gerar filas.",
+      "As premissas são estimativas e falta confirmação da operação real."
+    ],
+    "sources": [
+      "Relatório, p. 1."
+    ]
+  },
+  {
+    "cues": [
+      "Primeiro representamos o processo e separamos as responsabilidades. Depois comparamos cenários com uma alteração por vez. Isso permite localizar a restrição e avaliar o efeito do reforço na cozinha.",
+      "A comparação identifica efeitos dentro do modelo simulado."
+    ],
+    "sources": [
+      "Relatório, p. 1."
+    ]
+  },
+  {
+    "cues": [
+      "Acompanhe o pedido da esquerda para a direita e observe a passagem entre as cinco raias. Os eventos finais estão na raia Cliente. A cozinha tem quatro tarefas vinculadas ao mesmo tipo de recurso e a entrega reúne retirada, deslocamento e repasse.",
+      "A imagem é o BPMN nativo. A visão integra os papéis em um pool."
+    ],
+    "sources": [
+      "BPMN original revisado, etapa 02. relatório, pp. 1 e 2."
+    ]
+  },
+  {
+    "cues": [
+      "O primeiro gateway consulta a autorização. Se for inválida, a plataforma avisa e encerra. Se for válida, a lancheria avalia o pedido e escolhe entre aceitar ou recusar. Só o caminho aceito aciona cozinha e entrega. Pela premissa de pagamento, o aceite permite confirmar a autorização e a recusa permite liberá-la.",
+      "Os gateways são exclusivos. O slide condensa o fluxo e suas decisões."
+    ],
+    "sources": [
+      "Relatório, pp. 1 e 2. regras de negócio, etapa 02."
+    ]
+  },
+  {
+    "cues": [
+      "Rodamos a análise de recursos no Bizagi por quatro horas simuladas. Cada cenário tem 30 replicações, totalizando 90 registros de processo recuperados da exportação definitiva. Mantivemos a semente 7. O teto de 200 instâncias não é o volume observado.",
+      "As médias dão peso igual a cada replicação. A independência estatística não foi estabelecida."
+    ],
+    "sources": [
+      "Relatório, p. 3. propriedades do pico, captura 04 da etapa 03."
+    ]
+  },
+  {
+    "cues": [
+      "Normal e Pico mantêm a mesma equipe. O intervalo de chegada cai de dez para seis minutos. Pico e Otimizada têm a mesma cadência de chegadas e diferem só na quantidade de chapistas. A aceitação de 90% é condicional à autorização de 95%.",
+      "As probabilidades são premissas de roteamento. Os volumes efetivos dependem do horizonte e dos desfechos."
+    ],
+    "sources": [
+      "Relatório, Tabela 1. configuração BPSim, etapa 03."
+    ]
+  },
+  {
+    "cues": [
+      "Ao passar do Normal ao Pico, entram 41 pedidos no lugar de 25, mas o número entregue cai de 17,73 para 14,50. Ao fim do pico, 20,47 pedidos ainda estavam em andamento e 17,73 aguardavam na cozinha. Com o reforço, a espera média registrada no preparo caiu de 17,57 a zero.",
+      "O ciclo contém os três encerramentos. A fila na cozinha ao corte é parte do saldo em andamento e retrata apenas o fim do turno."
+    ],
+    "sources": [
+      "XLSX rodada-definitiva, abas Xis Comeu Morreu e Recursos. relatório, Tabela 3."
+    ]
+  },
+  {
+    "cues": [
+      "No pico, o chapista esteve ocupado em 96,86% do tempo disponível e a fila se concentrou na cozinha. Os entregadores tiveram baixa ocupação com a cozinha liberando menos pedidos. Após o reforço, chegaram a 78,16% de utilização conjunta e continuaram sem espera positiva registrada no cenário otimizado.",
+      "A identificação do gargalo combina ocupação, espera e fila. A utilização do Entregador, isoladamente, não comprova uma nova restrição."
+    ],
+    "sources": [
+      "XLSX rodada-definitiva, aba Recursos. relatório, p. 6."
+    ]
+  },
+  {
+    "cues": [
+      "Nos dois cenários começam 41 pedidos. Ao passar de um a dois chapistas, entregamos em média mais 16 pedidos por turno, um aumento de 110,34%, e o ciclo médio dos concluídos cai 60,31%. Há 16 pedidos a menos em andamento no fim. É um ajuste de capacidade, possível com a mesma sequência BPMN.",
+      "Os percentuais usam os dados antes do arredondamento. O ganho operacional não determina a viabilidade econômica."
+    ],
+    "sources": [
+      "Relatório, pp. 6 e 7. comparação AS-IS/TO-BE. rodada-definitiva.xlsx."
+    ]
+  },
+  {
+    "cues": [
+      "O cliente envia o pedido pela interface. Uma API consulta a autorização, registra os eventos no banco e expõe os dados necessários aos painéis de atendimento, produção e entrega. Perfis de acesso delimitam quem pode decidir ou mudar status. O histórico permite acompanhar tempo, fila e capacidade.",
+      "É uma arquitetura conceitual. A avaliação feita no trabalho foi a do processo simulado."
+    ],
+    "sources": [
+      "Relatório, seção 7."
+    ]
+  },
+  {
+    "cues": [
+      "As chegadas foram fixas. Durações e probabilidades são estimativas. O turno é de quatro horas e o recurso de entrega volta a ficar livre ao final da entrega modelada. A lancheria precisaria medir o retorno e os custos para verificar se o ganho se mantém na prática.",
+      "O ciclo exclusivo das entregas, os indicadores de fila ao longo de toda a rodada e a independência das replicações ficaram sem confirmação."
+    ],
+    "sources": [
+      "Relatório, p. 8."
+    ]
+  },
+  {
+    "cues": [
+      "No pico, manter a equipe agravou as esperas e concentrou pedidos na cozinha. Reforçar a cozinha elevou o volume entregue e reduziu o saldo ao término. Com mais trabalho chegando à entrega, vale monitorar esse setor e medir os retornos antes de uma adoção real.",
+      "A viabilidade econômica e a aderência à operação real requerem estudos adicionais."
+    ],
+    "sources": [
+      "Relatório, p. 8."
+    ]
+  },
+  {
+    "cues": [
+      "Mostre o início com o cliente, o registro na plataforma e a verificação de autorização. O resultado inválido leva à comunicação e ao primeiro final.",
+      "É um recorte da imagem exportada. Consulte o slide 4 para a continuidade."
+    ],
+    "sources": [
+      "PNG original da etapa 02, recortado sem alteração do desenho."
+    ]
+  },
+  {
+    "cues": [
+      "No recorte maior, mostre a análise, a recusa e as tarefas de cozinha. No recorte à direita, acompanhe o ramo de entrega até o cliente. O caminho inteiro está no slide 4.",
+      "Os pontos fora dos recortes fazem parte do BPMN integral."
+    ],
+    "sources": [
+      "PNG original da etapa 02, recortado sem alteração do desenho."
+    ]
+  },
+  {
+    "cues": [
+      "As tarefas humanas usam durações positivas estimadas. O tempo zero representa uma ação automática imediata na escala do modelo. Os 12 minutos da entrega mantêm uma unidade ocupada de forma agregada.",
+      "Duração nominal não inclui fila e não é uma medição em campo."
+    ],
+    "sources": [
+      "Premissas de simulação da etapa 02. relatório, Tabela 2."
+    ]
+  },
+  {
+    "cues": [
+      "Um pedido aceito demanda 10,5 min de cozinha. Dividir a hora por esse valor dá 5,71 pedidos por chapista. No Pico, a carga esperada excede a capacidade nominal. A ocupação simulada chega perto de 100%, com excesso aparecendo na fila.",
+      "Carga nominal e tempo ocupado usam denominadores e interpretações diferentes."
+    ],
+    "sources": [
+      "Relatório, p. 6. análise crítica da etapa 03."
+    ]
+  },
+  {
+    "cues": [
+      "As duas capturas registram a seleção dos três cenários e a conclusão da rodada. O XLSX registra as 30 replicações por cenário.",
+      "O tempo exibido na janela é o tempo de execução da análise no aplicativo."
+    ],
+    "sources": [
+      "Etapa 03, capturas 07 e 11."
+    ]
+  },
+  {
+    "cues": [
+      "A documentação da OMG e do Bizagi sustenta a notação e o método. A exportação definitiva sustenta os valores. O relatório organiza a análise e a bibliografia.",
+      "Os dados numéricos vêm da rodada definitiva e não das execuções exploratórias."
+    ],
+    "sources": [
+      "Relatório, Referências. OMG BPMN 2.0.2. Bizagi What if analysis."
+    ]
+  }
+]

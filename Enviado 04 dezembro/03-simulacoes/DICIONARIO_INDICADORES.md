@@ -1,0 +1,26 @@
+# Dicionário de indicadores
+
+A fonte definitiva é [rodada-definitiva.xlsx](resultados-originais/rodada-definitiva.xlsx). O [XML preexistente](resultados-originais/preexistente-etapa-02.xml) e os balanços servem de verificação. A documentação do fabricante descreve tempos de ciclo e espera no nível 3. A correspondência abaixo foi validada pelos valores desta instalação. [Análise de recursos do Bizagi](https://help.bizagi.com/platform/en/level_3_example_st.htm) · [Análise de variações hipotéticas](https://help.bizagi.com/platform/en/what_if_analysis.htm)
+
+| Exibição no Bizagi | Campo interno ou cálculo | Unidade | Definição e denominador | Origem e limite |
+|---|---|---|---|---|
+| Instâncias iniciadas, linha Processo | `numberOfProcessesStarted` | pedidos | Casos iniciados até 240 min por réplica | XLSX e XML |
+| Instâncias concluídas, linha Processo | `numberOfProcessesCompleted` | pedidos | Casos que atingiram qualquer um dos três finais | XLSX e XML |
+| Instâncias concluídas, linha Finalizar evento | `EndEvent.numberCompleted` | pedidos | Casos em cada final, identificados pelo nome | XLSX e XML |
+| Em andamento | `numberCurrent` ou iniciadas − concluídas | pedidos | Saldo aberto ao final, em serviço ou aguardando | Derivado nas 90, conferido com XML preexistente nas correspondências |
+| Instâncias iniciadas, linha Atividade | `numberOfTokensStarted` | pedidos | Inícios de trabalho na atividade. Pode ser menor que `numberOfTokensArrived` | Pico réplica 30, Preparo no XLSX 23 e XML 23 iniciadas, 30 chegadas |
+| Instâncias concluídas, linha Atividade | `numberOfTokensCompleted` | pedidos | Execuções finalizadas naquela tarefa | XLSX e XML |
+| Tempo mín./méd./máx., linha Processo | `minimumTime`, `averageTime`, `maximumTime` | min | Ciclo do início até um fim, incluindo espera. Médias entre casos concluídos na réplica | XLSX conferido contra XML. Inclui entregas, inválidos e recusas |
+| Tempo mín./méd./máx., linha Atividade | Duração de permanência da tarefa | min | Tempo na atividade para os casos que a concluíram, com espera quando aplicável | No Pico/30, Preparo tem média 24,5909 min e serviço constante de 8 min. 541 / 22 = 24,5909 |
+| Processamento médio das concluídas | `averageTimeBusy` no XML. No CSV, soma nominal por desfecho dividida pelas concluídas | min | Soma das durações de serviço dos caminhos concluídos. Sem fila | Reconciliado nos três XMLs por `(28,25 × entregues + 4 × inválidos + 5,75 × recusados) / concluídas` |
+| Processamento máximo das concluídas | `maximumTimeBusy` | min | Maior soma de tempos de serviço entre os casos concluídos | 28,25 no XML, coerente com caminho de entrega. Diferente de `maximumTime` |
+| Tempo mín./méd./máx. aguardando recurso | `minimumTimeWaitingForResource`, `averageTimeWaitingForResource`, `maximumTimeWaitingForResource` | min | Espera até obter capacidade. No cruzamento Pico/30, preparo divide 387 min por 23 inícios de serviço, incluindo casos ainda em serviço. 7 ainda sem iniciar ficaram fora desse denominador. | XLSX e XML. Média simples das médias por réplica na comparação |
+| Tempo total aguardando recurso | `totalTimeWaitingForResource` por tarefa | min | Soma de espera registrada pelo relatório | Preservado no XLSX e no detalhe. Não é quantidade de pedidos em fila |
+| Fila no instante final | Predecessora concluída − tarefa iniciada | pedidos | Pedidos que chegaram ao trecho linear e ainda não iniciaram a tarefa ao corte | Derivado para quatro tarefas da cozinha e para entrega. Conferido via `numberOfTokensWaitingToStart` nas três saídas XML |
+| Fila média e máxima ao longo da réplica | `averageNumberOfTokensWaitingForResource`, `maximumNumberOfTokensWaitingForResource` | pedidos | Média temporal no horizonte e pico da fila da atividade | Disponíveis no XML preexistente de três registros. As 90 réplicas não têm essas séries no XLSX |
+| Utilização | `degreeOfUtilisation` | % | Tempo ocupado / tempo disponível agregado das unidades do recurso | XLSX com duas casas. Confirmado pela razão bruta no XML, inclusive 480 pessoa-minuto para duas unidades |
+| Proporção de entregues / de concluídos | Entregues ou concluídas / iniciadas | % | Por réplica ou pela soma das contagens do cenário | Os dois cálculos coincidem aqui porque todo cenário tem chegadas constantes entre réplicas |
+| Tempo total, linha Processo | Campo nativo preservado bruto | min | O valor pode exceder ciclo médio × concluídas. A composição integral não foi confirmada | Pico/30: 2.340,5 contra 1.294,75 min das concluídas. Excluído da interpretação de ciclo ou processamento |
+| Ciclo apenas das entregas | Sem correspondência recuperada | min | Tempo do início ao fim entre pedidos entregues | O XLSX fornece contagem por final e ciclo geral. A duração nominal de 28,25 min exclui esperas |
+
+O exemplo do Pico no XML mostra precisamente **64,7375 min** de ciclo médio e **129,25 min** de ciclo máximo na réplica correspondente. Os **22,45 min** médios de processamento são `449 ÷ 20`, e o máximo de processamento é **28,25 min**. A diferença média, **42,2875 min**, é a diferença entre as médias de permanência e serviço das mesmas concluídas. Dividir o Tempo total exibido pelas concluídas retornaria outro indicador.
